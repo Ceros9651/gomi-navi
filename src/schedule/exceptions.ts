@@ -9,4 +9,10 @@ export const EXCEPTIONS: readonly YearExceptions[] = [
     noCollection: ['2026-01-01', '2026-01-02', '2026-12-30', '2026-12-31'],
     special: [{ date: '2026-12-29', categories: ['burnable'] }],
   },
+  {
+    // 2027年版 E地区カレンダー（特別収集なし。12/30（木）は通常どおり収集）
+    year: 2027,
+    noCollection: ['2027-01-01', '2027-12-31'],
+    special: [],
+  },
 ]

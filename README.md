@@ -9,7 +9,7 @@ https://ceros9651.github.io/gomi-navi/
 - 年版カレンダーの範囲外の日付は、曜日ルールからの「推定（未確認）」として表示します
 - 一度開けばオフラインでも動きます
 
-参照：[2026年版 資源・ごみ出しカレンダー E地区（PDF）](https://www.city.kasugai.lg.jp/_res/projects/default_project/_page_/001/033/284/2026_E_A4size.pdf)、[資源・ごみの分別と出し方【詳細】](https://www.city.kasugai.lg.jp/kurashi/1032702/1032853/1032855/1032955/index.html)
+参照：2027年版 資源・ごみ出しカレンダー E地区、[2026年版 資源・ごみ出しカレンダー E地区（PDF）](https://www.city.kasugai.lg.jp/_res/projects/default_project/_page_/001/033/284/2026_E_A4size.pdf)、[資源・ごみの分別と出し方【詳細】](https://www.city.kasugai.lg.jp/kurashi/1032702/1032853/1032855/1032955/index.html)
 
 ## iPhoneのホーム画面に追加する
 
@@ -22,7 +22,7 @@ https://ceros9651.github.io/gomi-navi/
 ```sh
 npm install
 npm run dev        # http://localhost:5173/gomi-navi/
-npm test           # 2026年の全日付の照合を含む
+npm test           # 2026年・2027年の全日付の照合を含む
 npm run build      # dist/ に出力
 npm run preview    # ビルド結果の確認（Service Worker も動く）
 ```
@@ -37,7 +37,7 @@ npm run preview    # ビルド結果の確認（Service Worker も動く）
 
 1. PDFの凡例で、曜日ルールが変わっていないか確認する。変わっていたら `src/schedule/rules-e.ts` を直す
 2. 年末年始などの例外日を `src/schedule/exceptions.ts` に1ブロック追加する（収集なし `noCollection` と特別収集 `special`）
-3. PDFの全日付を見て、`src/schedule/fixtures/calendar-2026-e.ts` と同じ形式で、新しい年の期待値ファイルを書き起こす。**ルールから生成せず、PDFを見て手で書く**（ルールの誤りを検出するため）
+3. PDFの全日付を見て、`src/schedule/fixtures/calendar-2027-e.ts` と同じ形式で、新しい年の期待値ファイルを書き起こす。**ルールから生成せず、PDFを見て手で書く**（ルールの誤りを検出するため）
 4. `src/schedule/schedule.test.ts` に、新しい年の照合テストを追加する
 5. `npm test` が通ったら `main` にpushする。例外日データがある年は「推定」の表示が消えます
 

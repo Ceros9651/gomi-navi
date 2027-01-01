@@ -24,7 +24,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      # 2026年版カレンダーとの照合を含むテスト。失敗したらデプロイしない
+      # 年版カレンダー（2026年・2027年）との照合を含むテスト。失敗したらデプロイしない
       - run: npm test
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3

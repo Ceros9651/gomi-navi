@@ -62,16 +62,16 @@ describe('weekHtml', () => {
     expect(r.filter((row) => row.includes('chip-badge'))).toHaveLength(1)
   })
 
-  it('12/28 は 2027-01-01〜01-03 の行だけに推定を表示する', () => {
-    const s = html(2026, 12, 28)
+  it('2027-12-28 は 2028-01-01〜01-03 の行だけに推定を表示する', () => {
+    const s = html(2027, 12, 28)
     expect(s).not.toContain('class="estimated"')
     const r = rows(s)
-    expect(r.map(dateOf)).toEqual(['12/30（水）', '12/31（木）', '1/1（金）', '1/2（土）', '1/3（日）'])
+    expect(r.map(dateOf)).toEqual(['12/30（木）', '12/31（金）', '1/1（土）', '1/2（日）', '1/3（月）'])
     expect(r.map((row) => row.includes('row-estimated'))).toEqual([false, false, true, true, true])
   })
 
   it('範囲外の今日のカードには推定の注記を表示する', () => {
-    const [today] = cards(html(2027, 1, 5))
+    const [today] = cards(html(2028, 1, 4))
     expect(today).toContain('推定（未確認）：最新のごみカレンダーで確認してください')
   })
 })
