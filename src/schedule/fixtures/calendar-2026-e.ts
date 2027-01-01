@@ -1,4 +1,4 @@
-import type { CategoryId } from '../types'
+import { parseCalendar } from './parse-calendar'
 
 // 2026年版 E地区 資源・ごみ出しカレンダー（PDF）を目で見て書き起こした期待値。
 // ルールから生成してはいけない（ルールの誤りを検出するためのデータ）。
@@ -22,29 +22,5 @@ const MONTHS: Record<number, string> = {
   12: '1B 3PN 4B 7K 8B 10P 11B 14R 15B 17PN 18B 19M 21K 22B 24P 25B 28R 29B',
 }
 
-const CODES: Record<string, CategoryId> = {
-  B: 'burnable',
-  N: 'nonBurnable',
-  P: 'plastic',
-  R: 'cansBottles',
-  K: 'paperClothes',
-  M: 'metal',
-}
-
 /** YYYY-MM-DD → その日の種類（2026年の365日すべて。収集なしは空配列） */
-export const CALENDAR_2026_E: ReadonlyMap<string, CategoryId[]> = (() => {
-  const map = new Map<string, CategoryId[]>()
-  for (let m = 1; m <= 12; m++) {
-    const days = new Date(2026, m, 0).getDate()
-    for (let d = 1; d <= days; d++) {
-      map.set(`2026-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`, [])
-    }
-    for (const token of MONTHS[m].split(' ')) {
-      const [, day, codes] = token.match(/^(\d+)([A-Z]+)$/)!
-      const key = `2026-${String(m).padStart(2, '0')}-${day.padStart(2, '0')}`
-      if (!map.has(key)) throw new Error(`invalid date in fixture: ${key}`)
-      map.set(key, [...codes].map((c) => CODES[c]))
-    }
-  }
-  return map
-})()
+export const CALENDAR_2026_E = parseCalendar(2026, MONTHS)

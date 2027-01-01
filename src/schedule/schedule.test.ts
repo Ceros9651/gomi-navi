@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { CATEGORIES } from './categories'
 import { CALENDAR_2026_E } from './fixtures/calendar-2026-e'
+import { CALENDAR_2027_E } from './fixtures/calendar-2027-e'
 import { getCollection } from './schedule'
 import type { CalendarDate } from './types'
 
@@ -54,27 +55,36 @@ describe('年版ごとの例外日', () => {
   it('年末の収集なし', () => {
     expect(categoriesOf('2026-12-31')).toEqual([])
   })
+  it('2027年の年末年始', () => {
+    expect(categoriesOf('2027-01-01')).toEqual([])
+    expect(categoriesOf('2027-12-30')).toEqual(['plastic'])
+    expect(categoriesOf('2027-12-31')).toEqual([])
+  })
   it('特別収集', () => {
     expect(getCollection(date('2026-12-29')).items).toEqual([{ category: 'burnable', special: true }])
   })
 })
 
-describe('2026年版カレンダーとの一致', () => {
+describe.each([
+  [2026, CALENDAR_2026_E],
+  [2027, CALENDAR_2027_E],
+])('%i年版カレンダーとの一致', (_year, calendar) => {
   it('期待値は365日分ある', () => {
-    expect(CALENDAR_2026_E.size).toBe(365)
+    expect(calendar.size).toBe(365)
   })
-  it.each([...CALENDAR_2026_E])('%s', (key, expected) => {
+  it.each([...calendar])('%s', (key, expected) => {
     expect(new Set(categoriesOf(key))).toEqual(new Set(expected))
   })
 })
 
 describe('対象年外の推定', () => {
   it('範囲外の日付は推定', () => {
-    const r = getCollection(date('2027-01-05'))
+    const r = getCollection(date('2028-01-04'))
     expect(r.items.map((i) => i.category)).toEqual(['burnable'])
     expect(r.estimated).toBe(true)
   })
   it('範囲内の日付は推定ではない', () => {
     expect(getCollection(date('2026-12-29')).estimated).toBe(false)
+    expect(getCollection(date('2027-01-05')).estimated).toBe(false)
   })
 })
